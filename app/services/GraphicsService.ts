@@ -1,6 +1,4 @@
 import { DatabaseMethods } from '../../config/database/DatabaseMethods';
-import { Utils } from '../../config/tools/Utils';
-import { CustomExceptions } from '../../config/tools/CustomExceptions';
 
 class GraphicsService{
     static async totalSales(){

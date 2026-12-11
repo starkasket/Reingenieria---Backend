@@ -34,39 +34,59 @@ class UserController {
     const result = await UserModel.viewUser(idusers);
     res.json(result);
   }
-  static async updateUser(req:any, res:any){
+  static async updateUser(req: any, res: any) {
     const keyParams = req.query.params;
     let params;
     params = JSON.parse(keyParams);
-    
-    const {idusers,name,password,phone,rol} = params;
-    if (Utils.hasEmptyParams([idusers,name,password,phone,rol]))
-        throw new CustomExceptions("007");
-  
-      const result = await UserModel.updateUser(
-        idusers,
-        name,
-        password,
-        phone,
-        rol
-      );
-  
-      res.json(result);
+
+    const { idusers, name, password, phone, rol } = params;
+    if (Utils.hasEmptyParams([idusers, name, password, phone, rol]))
+      throw new CustomExceptions("007");
+
+    const result = await UserModel.updateUser(
+      idusers,
+      name,
+      password,
+      phone,
+      rol
+    );
+
+    res.json(result);
   }
-  static async deleteUser(req:any, res:any){
+  static async deleteUser(req: any, res: any) {
     const keyParams = req.query.params;
     let params;
     params = JSON.parse(keyParams);
-    
-    const {idusers} = params;
+
+    const { idusers } = params;
     if (Utils.hasEmptyParams([idusers]))
-        throw new CustomExceptions("007");
-  
-      const result = await UserModel.deleteUser(
-        idusers
-      );
-  
-      res.json(result);
+      throw new CustomExceptions("007");
+
+    const result = await UserModel.deleteUser(
+      idusers
+    );
+
+    res.json(result);
   }
+
+  static async updateMyProfile(req: any, res: any) {
+    const idusers = req.user.idusers;
+    const { name, password, phone } = req.body;
+
+    if (Utils.hasEmptyParams([name, phone])) {
+      throw new CustomExceptions("007");
+    }
+
+    const result = await UserModel.updateMyProfile(
+      idusers,
+      name,
+      password,
+      phone
+    );
+
+    res.json(result);
+  }
+
+
 }
 export { UserController };

@@ -28,26 +28,55 @@ class UserService {
     if (!msj) throw new CustomExceptions("004");
     return { error: false, msg: msj };
   }
-  static async updateUser(idusers: string,name:string,password: string,phone: string,rol: number){
+  static async updateUser(idusers: string, name: string, password: string, phone: string, rol: number) {
     const password_with_hash = await Utils.hash(password);
     const queries = [
       {
-          query: "UPDATE `users` SET name=?, password=?,phone=?,rol=? WHERE idusers=?",
-          params: [name, password_with_hash, phone,rol, idusers]
+        query: "UPDATE `users` SET name=?, password=?,phone=?,rol=? WHERE idusers=?",
+        params: [name, password_with_hash, phone, rol, idusers]
       },
-  ]
-  
-  return await DatabaseMethods.save_transaction(queries);
+    ]
+
+
+
+    return await DatabaseMethods.save_transaction(queries);
   }
-  static async deleteUser(idusers: string){
+
+  static async updateMyProfile(
+    idusers: string,
+    name: string,
+    password: string,
+    phone: string
+  ) {
+    let queries;
+
+    if (password) {
+      const password_with_hash = await Utils.hash(password);
+
+      queries = [{
+        query: "UPDATE `users` SET name=?, password=?, phone=? WHERE idusers=?",
+        params: [name, password_with_hash, phone, idusers]
+      }];
+    } else {
+      queries = [{
+        query: "UPDATE `users` SET name=?, phone=? WHERE idusers=?",
+        params: [name, phone, idusers]
+      }];
+    }
+
+    return await DatabaseMethods.save_transaction(queries);
+  }
+  static async deleteUser(idusers: string) {
     const queries = [
       {
-          query: "UPDATE `users` SET rol=4 WHERE idusers=?",
-          params: [idusers]
+        query: "UPDATE `users` SET rol=4 WHERE idusers=?",
+        params: [idusers]
       },
-  ]
-  
-  return await DatabaseMethods.save_transaction(queries);
+    ]
+
+
+
+    return await DatabaseMethods.save_transaction(queries);
   }
 }
 export { UserService };

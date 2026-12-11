@@ -10,7 +10,7 @@ class AuthService {
             query: "SELECT * FROM users WHERE name = ? and rol NOT IN (4);",
             params: [name]
         });
-        //console.log(res);
+     
         
 
         // Checa que no haya error y si si hay, manda el error

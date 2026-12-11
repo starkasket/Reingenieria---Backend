@@ -18,7 +18,7 @@ server.app.use(bodyParser.json());
 // CORS - Permitir solicitudes desde http://localhost:4200
 server.app.use(cors({ origin: 'http://localhost:4200', credentials: true }));
 
-// server.app.options('*', cors());
+
 server.app.options('*');
 // Rutas de servicios
 server.app.use("/auth", AuthRouter);

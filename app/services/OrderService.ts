@@ -1,7 +1,6 @@
 import { DatabaseMethods } from "../../config/database/DatabaseMethods";
 import { Utils } from "../../config/tools/Utils";
 import { CustomExceptions } from "../../config/tools/CustomExceptions";
-import { error } from "console";
 
 class OrderService {
   static async createOrder(
@@ -91,9 +90,19 @@ class OrderService {
   static async viewOrders() {
     const res = await DatabaseMethods.query({
       query:
-        "SELECT o.idorder, o.client, o.total, o.status, o.comments, MONTH(o.date) mes FROM `order` AS O WHERE active='1' ORDER BY o.date ASC",
+        "SELECT o.idorder, o.client, o.total, o.status, o.comments, o.users_idusers, MONTH(o.date) mes FROM `order` AS O WHERE active='1' ORDER BY o.date ASC",
       params: [],
     });
+    return res;
+  }
+
+  static async viewMyOrders(iduser: string) {
+    const res = await DatabaseMethods.query({
+      query:
+        "SELECT o.idorder, o.client, o.total, o.status, o.comments, MONTH(o.date) mes FROM `order` AS O WHERE o.users_idusers = ? ORDER BY o.date DESC",
+      params: [iduser],
+    });
+
     return res;
   }
   static async updateStatus(
@@ -140,17 +149,17 @@ class OrderService {
     }
     return await DatabaseMethods.save_transaction(queries);
   }
-  static async lastOrder(iduser:string){
+  static async lastOrder(iduser: string) {
     const res = await DatabaseMethods.query_one({
-        query: "SELECT u.actual_order, o.status, o.client, o.total, MONTH(o.date), o.comments FROM users u JOIN `order` o ON o.idorder= u.actual_order WHERE u.idusers = ?",
-        params: [iduser]
+      query: "SELECT u.actual_order, o.status, o.client, o.total, MONTH(o.date), o.comments FROM users u JOIN `order` o ON o.idorder= u.actual_order WHERE u.idusers = ?",
+      params: [iduser]
     });
     const msj = res.msg;
-    if (!msj) return {error:false,msg:null};
+    if (!msj) return { error: false, msg: null };
     if (typeof msj === "string") {
       throw new CustomExceptions("004");
     }
-    if(msj.status == 1){
+    if (msj.status == 1) {
       return await OrderService.viewOrder(msj.actual_order);
     }
   }

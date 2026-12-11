@@ -1,6 +1,4 @@
 import { OrderService } from "../services/OrderService";
-import { Utils } from "../../config/tools/Utils";
-import { CustomExceptions } from "../../config/tools/CustomExceptions";
 
 class OrderModel {
   static async createOrder(
@@ -36,13 +34,18 @@ class OrderModel {
   static async viewOrder(idorder: string) {
     return await OrderService.viewOrder(idorder);
   }
-  static async viewOrders(){
+  static async viewOrders() {
     return await OrderService.viewOrders();
   }
-  static async updateStatus(idorder: string,status: number,users_idusers:string){
-    return await OrderService.updateStatus(idorder,status,users_idusers);
+
+  static async viewMyOrders(iduser: string) {
+    return await OrderService.viewMyOrders(iduser);
   }
-  static async lastOrder(iduser:string){
+
+  static async updateStatus(idorder: string, status: number, users_idusers: string) {
+    return await OrderService.updateStatus(idorder, status, users_idusers);
+  }
+  static async lastOrder(iduser: string) {
     return await OrderService.lastOrder(iduser);
   }
 }

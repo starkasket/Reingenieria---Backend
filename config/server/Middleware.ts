@@ -6,7 +6,7 @@ import crypto from 'crypto';
 // La cadena original es 'Aqui va tu contraseña (Yo la encripte en MD5)'.
 // La función 'crypto.createHash' crea un hash MD5, que se actualiza con la cadena proporcionada,
 // y finalmente se convierte en una cadena hexadecimal.
-const simpleAuth = crypto.createHash('md5').update('Aqui va tu contraseña (Yo la encripte en MD5)').digest('hex');
+const simpleAuth = crypto.createHash('md5').update('MiddleWarePass').digest('hex');
 
 // Middleware de autenticación que verifica el tipo de autenticación basado en 'typeAuth'.
 // 'typeAuth' determina el método de autenticación a usar:
@@ -31,7 +31,15 @@ const Middleware = (typeAuth: number) => {
                 // Verifica que el encabezado 'authorization' exista y que el token JWT sea válido.
                 // La función 'Jwt.check' se encarga de validar el token JWT.
                 // Si el token no está presente o no es válido, devuelve un error 401 (No Autorizado).
-                if (!headers['authorization'] || !await Jwt.check(headers['authorization'])) return res.status(401).json(error_res);
+
+                const token = headers['authorization']?.toString().replace('Bearer ', '');
+
+                if (!token || !await Jwt.check(token)) {
+                    return res.status(401).json(error_res);
+                }
+
+                (req as any).user = await Jwt.getUser(token);
+
             }
             // Si la autenticación es exitosa, pasa al siguiente middleware o controlador.
             next();

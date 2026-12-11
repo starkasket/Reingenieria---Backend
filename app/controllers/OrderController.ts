@@ -29,37 +29,45 @@ class OrderController {
     const result = await OrderModel.viewOrder(idorder);
     res.json(result);
   }
-  static async viewOrders(req: any, res:any){
-    const result =  await OrderModel.viewOrders();
+  static async viewOrders(req: any, res: any) {
+    const result = await OrderModel.viewOrders();
     res.json(result);
   }
-  static async updateStatus(req:any, res:any){
-    const keyParams = req.query.params;
-    let params;
-    params = JSON.parse(keyParams);
-    
-    const {idorder,status,users_idusers} = params;
-    if (Utils.hasEmptyParams([idorder,status, users_idusers]))
-        throw new CustomExceptions("007");
-  
 
-      const result = await OrderModel.updateStatus(
-        idorder,
-        status,
-        users_idusers
-      );
-  
+  static async viewMyOrders(req: any, res: any) {
+    const iduser = req.user.idusers;
 
-      res.json(result);
+    const result = await OrderModel.viewMyOrders(iduser);
+
+    res.json(result);
   }
-static async lastOrder(req:any,res:any){
+  static async updateStatus(req: any, res: any) {
     const keyParams = req.query.params;
     let params;
     params = JSON.parse(keyParams);
-    const {iduser} = params;
+
+    const { idorder, status, users_idusers } = params;
+    if (Utils.hasEmptyParams([idorder, status, users_idusers]))
+      throw new CustomExceptions("007");
+
+
+    const result = await OrderModel.updateStatus(
+      idorder,
+      status,
+      users_idusers
+    );
+
+
+    res.json(result);
+  }
+  static async lastOrder(req: any, res: any) {
+    const keyParams = req.query.params;
+    let params;
+    params = JSON.parse(keyParams);
+    const { iduser } = params;
     if (Utils.hasEmptyParams([iduser])) throw new CustomExceptions('007');
     const result = await OrderModel.lastOrder(iduser);
     res.json(result);
-}
+  }
 }
 export { OrderController };

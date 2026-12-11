@@ -1,7 +1,5 @@
 import { DatabaseMethods } from '../../config/database/DatabaseMethods';
-import { Utils } from '../../config/tools/Utils';
 import { CustomExceptions } from '../../config/tools/CustomExceptions';
-import { RowDataPacket } from 'mysql2';
 
 class MenuService{
     static async viewIngredients(){

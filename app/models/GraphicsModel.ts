@@ -1,7 +1,5 @@
 import { GraphicsService } from '../services/GraphicsService';
-import { Utils } from '../../config/tools/Utils';
 import { CustomExceptions } from '../../config/tools/CustomExceptions';
-import { OrderService } from '../services/OrderService';
 
 class GraphicsModel{
     static async totalSales(){

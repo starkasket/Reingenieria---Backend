@@ -11,6 +11,8 @@ const dbConfig = {
 const connect = async (): Promise<Connection> => {
   try {
     const connection = await mysql.createConnection(dbConfig);
+  
+    
     return connection;
   } catch (error) {
     throw new Error('Database connection failed');
